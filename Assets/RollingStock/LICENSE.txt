@@ -1,0 +1,4 @@
+CC0 1.0 Universal
+The four original pixel train models in TrainModels.cs and their exported PNG sprites are dedicated to the public domain under CC0 1.0, to the extent permitted by law.
+https://creativecommons.org/publicdomain/zero/1.0/
+This dedication covers only the train models, not other game files or music.
