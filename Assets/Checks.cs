@@ -8,14 +8,6 @@ public partial class Junction {
  }
  void TestRun(){
   InitPixels();mute=true;time=4;
-  R(0,0,64,64,Black);D(32,32,30,Bronze);D(32,32,28,Gold);D(32,32,26,Sky);
-  for(int i=0;i<4;i++){R(19-i*2,38+i*4,27+i*4,2,Brass);}
-  for(int i=-1;i<=1;i+=2)L(32+i*6,35,32+i*14,54,Light);
-  Box(19,11,27,30,Steel,Black);R(17,11,31,3,Gold);Box(22,16,21,9,Lamp,Black);R(31,16,3,9,Steel);
-  D(32,32,8,Black);D(32,32,6,Glow);D(32,32,4,Light);D(23,37,2,Red);D(41,37,2,Red);
-  var icon=new Texture2D(512,512);var data=new Color32[512*512];
-  for(int j=0;j<data.Length;j++)data[j]=pixels[(206+j/4096)*480+j%512/8];
-  icon.SetPixels32(data);icon.Apply();File.WriteAllBytes("Assets/Rail.png",icon.EncodeToPNG());
   void Check(bool ok,string why){if(!ok)throw new System.Exception(why);}
   void Snap(string name){
    Draw();screen.SetPixels32(pixels);screen.Apply();
@@ -41,6 +33,20 @@ public partial class Junction {
   Check(TaskNow==Action.Finish&&cleared==5&&bulbs==3,"Lessons failed "+step+" "+cleared);
   Snap("Graduation");Click(150,215);Check(!training&&cash==0&&bulbs==3&&signal[0]+signal[1]+signal[2]==0&&serial==4&&mode==Mode.Play,"Lesson handoff");
   mode=Mode.Title;time=4;
+  foreach(var size in new[]{new Vector2Int(2400,1080),new Vector2Int(1920,1080),new Vector2Int(2560,1600),new Vector2Int(2436,1125)}){
+   int cut=size.x==2436?112:0;
+   Layout(size.x,size.y,new Rect(cut,0,size.x-cut,size.y));
+   Draw();
+   Check(frame.width==size.x&&frame.height==size.y,"Fullscreen");
+   Check(pixels[0].a==255&&pixels[pixels.Length-1].a==255,"Edge coverage");
+   foreach(var tap in new[]{new Vector2Int(455,257),new Vector2Int(170,220),new Vector2Int(405,11)}){
+    float x=(tap.x+left+.5f)*size.x/stride;
+    float y=size.y-(tap.y+above+.5f)*size.y/rows;
+    Check(x>=cut&&ToDesk(new Vector2(x,y))==tap,"Touch misalignment");
+   }
+   if(size.x==2400){Snap("WideTitle");Practice();Snap("WideTutorial");mode=Mode.Title;training=false;}
+  }
+  Layout(1920,1080,new Rect(0,0,1920,1080));
   Snap("Title");Click(90,220);Snap("Guide");Click(224,230);debounce=0;
   Click(162,221);Check(signal[0]==2,"Green");Snap("Booth");
   void Run(int n){for(int k=0;k<n&&mode==Mode.Play;k++){debounce-=.05f;time+=.05f;Tick(.05f);}}

@@ -1,6 +1,6 @@
-# Midnight Junction 1.2
+# Midnight Junction 1.3
 
-A single-player Android railway game made in Unity 6000.7.1f1. This build uses a 480 × 270 pixel canvas and landscape touch controls. No extra plugins are needed.
+A single-player Android railway game made in Unity 6000.7.1f1. This build uses an adaptive fullscreen canvas with a 480 × 270 control area and landscape touch controls. No extra plugins are needed.
 
 ## Play on a phone
 
@@ -42,8 +42,9 @@ To rebuild, select Android in File > Build Profiles, switch platform if needed, 
 - Assets/RollingStock/TrainModels.cs defines the four original CC0 train sprites. Their transparent PNG exports live alongside the source. The renderer generates sprites from the C# definitions at runtime. Run the editor checks to regenerate the PNGs after editing those definitions.
 - Assets/Training.cs controls the untimed practice level.
 - Assets/Resources/Night.ogg is the 47-second looping piano and strings theme generated with Sound. It uses a one-second crossfade.
+- Assets/Display.cs extends the booth to the screen edges and maps safe-area touch input.
 - Assets/Pixel.cs draws the pixel canvas and bitmap text.
-- Assets/Checks.cs contains Unity Editor simulations invoked with -executeMethod Junction.CheckGame. They write sample frames to the parent directory and regenerate the icon.
+- Assets/Checks.cs contains Unity Editor simulations invoked with -executeMethod Junction.CheckGame. They write sample frames to the parent directory.
 - Assets/Editor/RailBuild.cs configures the Android player and build.
 
 The game uses original pixel art, generated sound effects, rain and music. Traffic uses timed approaches and lane occupancy. The upgrade shop contains six choices. Testing covered simulated gameplay in Unity Editor, not physical Android hardware.

@@ -11,7 +11,7 @@ public partial class Junction {
  }
  void Draw(){
   bool title=mode==Mode.Title;
-  Landscape(title);Timber(168,102);
+  Surround(title);Landscape(title);Timber(168,102);
   if(title){
    Box(66,13,348,54,Black,Bronze);Box(69,16,342,48,Iron,Gold);
    for(int i=0;i<2;i++){Stud(76+i*327,23);Stud(76+i*327,57);}

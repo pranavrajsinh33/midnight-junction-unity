@@ -29,6 +29,9 @@ public partial class Junction:MonoBehaviour {
  AudioClip[] sounds=new AudioClip[5];
  void Start(){
   Application.targetFrameRate=60;
+#if UNITY_ANDROID && !UNITY_EDITOR
+  Screen.fullScreenMode=FullScreenMode.FullScreenWindow;
+#endif
   InitPixels(); InitAudio(); Screen.sleepTimeout=SleepTimeout.NeverSleep;
   musicOff=PlayerPrefs.GetInt("music")==1;mute=PlayerPrefs.GetInt("sfx")==1;ambienceOff=PlayerPrefs.GetInt("ambience")==1;Volumes();
  }
@@ -53,10 +56,7 @@ public partial class Junction:MonoBehaviour {
  void Sound(int k){if(!mute&&fx)fx.PlayOneShot(sounds[k],.65f);}
  void OnApplicationPause(bool paused){if(paused&&mode==Mode.Play)mode=Mode.Pause;}
  void Update(){
-  var a=Screen.safeArea;
-  float s=Mathf.Min(a.width/W,a.height/H);
-  if(s>=1)s=Mathf.Floor(s);
-  frame=new Rect(Mathf.Round(a.center.x-W*s/2),Mathf.Round(Screen.height-a.center.y-H*s/2),W*s,H*s);
+  Layout(Screen.width,Screen.height,Screen.safeArea);
   float dt=Mathf.Min(.1f,Time.unscaledDeltaTime);
   if(mode!=Mode.Pause&&mode!=Mode.Guide)time+=dt;
   debounce-=dt;
@@ -69,7 +69,10 @@ public partial class Junction:MonoBehaviour {
   for(int i=0;i<3;i++)throwPos[i]=Mathf.MoveTowards(throwPos[i],lever[i]?1:0,dt*8);
   Draw();screen.SetPixels32(pixels);screen.Apply(false);
  }
- void Tap(Vector2 v){if(frame.width>0)Click(Mathf.FloorToInt((v.x-frame.x)*W/frame.width),Mathf.FloorToInt((Screen.height-v.y-frame.y)*H/frame.height));}
+ void Tap(Vector2 v){
+  if(frame.width<=0)return;
+  var pos=ToDesk(v);Click(pos.x,pos.y);
+ }
  void Begin(bool infinite){
   training=false;shift=1;bulbs=3;cash=serial=cleared=0;endless=infinite;perk=new bool[6];StartShift();
  }

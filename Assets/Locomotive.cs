@@ -46,7 +46,7 @@ public partial class Junction {
        c=pal[tint];
       }else c=pal[z==5?Black:j%5==0?Edge:Steel];
      }
-     pixels[(269-y)*480+px]=c;
+     pixels[Index(px,y)]=c;
     }
    }
   }

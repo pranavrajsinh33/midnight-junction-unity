@@ -16,7 +16,7 @@ public static class RailBuild {
   }
   EditorBuildSettings.scenes=new[]{new EditorBuildSettingsScene(scene,true)};
   PlayerSettings.SetIcons(NamedBuildTarget.Unknown,new[]{AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Rail.png")},IconKind.Application);
-  PlayerSettings.bundleVersion="1.2";PlayerSettings.Android.bundleVersionCode=3;
+  PlayerSettings.bundleVersion="1.3";PlayerSettings.Android.bundleVersionCode=4;
   PlayerSettings.productName="Midnight Junction";PlayerSettings.companyName="Night Rail";
   PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android,"com.nightrail.midnightjunction");
   PlayerSettings.defaultInterfaceOrientation=UIOrientation.AutoRotation;

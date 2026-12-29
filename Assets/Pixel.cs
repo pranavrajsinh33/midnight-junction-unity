@@ -12,11 +12,11 @@ public partial class Junction {
   for(int i=0;i<hex.Length;i++){int c=Convert.ToInt32(hex[i],16);pal[i]=new Color32((byte)(c>>16),(byte)(c>>8),(byte)c,255);}
   screen=new Texture2D(W,H,TextureFormat.RGBA32,false){filterMode=FilterMode.Point};
  }
- void P(int x,int y,int c){if((uint)x<W&&y>=top&&y<bottom)pixels[(269-y)*480+x]=pal[c];}
+ void P(int x,int y,int c){if((uint)x<W&&y>=top&&y<bottom)pixels[Index(x,y)]=pal[c];}
  void R(int x,int y,int w,int h,int c){
   int l=Math.Max(0,x),r=Math.Min(480,x+w),end=Math.Min(bottom,y+h);
   if(r<=l)return;
-  for(int j=Math.Max(top,y);j<end;j++)Array.Fill(pixels,pal[c],(269-j)*480+l,r-l);
+  for(int j=Math.Max(top,y);j<end;j++)Array.Fill(pixels,pal[c],Index(l,j),r-l);
  }
  void Box(int x,int y,int w,int h,int c,int b){R(x,y,w,h,b);R(x+1,y+1,w-2,h-2,c);}
  void D(int x,int y,int r,int c){for(int i=-r;i<=r;i++){int a=(int)Math.Sqrt(r*r+r/2-i*i);R(x-a,y+i,a*2+1,1,c);}}
