@@ -28,3 +28,5 @@
 !/Builds/Android/MidnightJunction.apk
 .env
 .DS_Store
+
+!/Builds/Android/SHA256SUMS
